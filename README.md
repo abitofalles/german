@@ -4,12 +4,12 @@ A German grammar course, A1 → B1, built around one idea: conjugation should fe
 learning to play a card game, not filling out a worksheet. No accounts, no backend, no
 tracking - everything runs in your browser and installs as an offline app.
 
-**Live app:** https://mitkarte-bitte.de
+**Live app:** https://abitofalles.com/german
 
 ## Deployment
 
 Served via GitHub Pages on a custom domain. The repo root contains a `CNAME` file
-with exactly one line: `mitkarte-bitte.de`.
+with exactly one line: `abitofalles.com/german`.
 
 **Never delete, overwrite, rename, or regenerate that file.** GitHub Pages reads it on
 every deploy to know which custom domain to serve; removing it (even temporarily, even
