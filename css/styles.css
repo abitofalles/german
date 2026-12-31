@@ -441,3 +441,10 @@ h2[style*="uppercase"], .footer-heading { font-family: var(--font-body); font-we
 .wordmark .card-glyph { display: none; }
 .app-header { border-bottom: 1px solid var(--cream-line); }
 .app-footer { border-top: 1px solid var(--cream-line); }
+
+/* Header and bottom bar line up with the centred content column (like KnowMyMoney),
+   instead of stretching their contents edge to edge on wide screens. */
+.app-header, .bottom-nav {
+  padding-left: max(14px, calc((100% - 1100px) / 2 + 16px));
+  padding-right: max(14px, calc((100% - 1100px) / 2 + 16px));
+}
