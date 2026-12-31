@@ -43,7 +43,7 @@ export async function renderImpressum(container) {
 
   section(card, 'Kontakt');
   card.appendChild(
-    el('p', { style: 'color:var(--ink-soft)' }, ['E-Mail: ', el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--gold)' }, 'balaji.jayakumar17@gmail.com')])
+    el('p', { style: 'color:var(--ink-soft)' }, ['E-Mail: ', el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--accent-ink)' }, 'balaji.jayakumar17@gmail.com')])
   );
 
   paras(card, 'Kleinunternehmer gemäß § 19 UStG — keine Umsatzsteuer-Identifikationsnummer.');
@@ -93,7 +93,7 @@ export async function renderDatenschutz(container) {
   const identity = el('div', { style: 'font-family:var(--font-mono);font-size:13.5px;line-height:1.7;margin:6px 0 16px;color:var(--ink-soft)' });
   identity.appendChild(el('div', {}, 'Balaji Jayakumar'));
   identity.appendChild(el('div', {}, 'Pasewalker Str. 29, 13127 Berlin, Deutschland'));
-  identity.appendChild(el('div', {}, ['E-Mail: ', el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--gold)' }, 'balaji.jayakumar17@gmail.com')]));
+  identity.appendChild(el('div', {}, ['E-Mail: ', el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--accent-ink)' }, 'balaji.jayakumar17@gmail.com')]));
   card.appendChild(identity);
 
   section(card, '2. Grundsatz');
@@ -176,14 +176,14 @@ export async function renderContact(container) {
 
   card.appendChild(el('h3', {}, 'Questions or feedback? Email me:'));
   card.appendChild(
-    el('p', {}, [el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--gold);font-family:var(--font-mono);font-size:15px' }, 'balaji.jayakumar17@gmail.com')])
+    el('p', {}, [el('a', { href: 'mailto:balaji.jayakumar17@gmail.com', style: 'color:var(--accent-ink);font-family:var(--font-mono);font-size:15px' }, 'balaji.jayakumar17@gmail.com')])
   );
 
   card.appendChild(el('h3', {}, 'Found a bug or have a suggestion?'));
   card.appendChild(
     el('p', {}, [
       'Open an issue on ',
-      el('a', { href: 'https://github.com/abitofalles/german/issues', target: '_blank', rel: 'noopener noreferrer', style: 'color:var(--gold)' }, 'GitHub'),
+      el('a', { href: 'https://github.com/abitofalles/german/issues', target: '_blank', rel: 'noopener noreferrer', style: 'color:var(--accent-ink)' }, 'GitHub'),
       '.',
     ])
   );

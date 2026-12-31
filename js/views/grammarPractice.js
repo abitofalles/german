@@ -57,7 +57,7 @@ export function renderGrammarPractice(container, { profileId }) {
   const keys = grammarPracticeKeys(profileId);
 
   container.appendChild(el('h1', {}, 'Practice · Grammar'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, 'Flip each card, grade yourself honestly - the schedule does the rest.'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, 'Flip each card, grade yourself honestly - the schedule does the rest.'));
 
   if (keys.length === 0) {
     container.appendChild(el('div', { class: 'card' }, 'Nothing to practice yet - visit A1 Cases & Grammar first.'));
@@ -66,7 +66,7 @@ export function renderGrammarPractice(container, { profileId }) {
 
   const stage = el('div');
   container.appendChild(stage);
-  const progressLine = el('p', { style: 'color:var(--cream-dim);text-align:center;margin-top:12px' });
+  const progressLine = el('p', { style: 'color:var(--text-soft);text-align:center;margin-top:12px' });
   container.appendChild(progressLine);
 
   let cardNumber = 0;
@@ -97,7 +97,7 @@ export function renderGrammarPractice(container, { profileId }) {
 
     const back = el('div', { class: 'flip-card-face flip-card-back' });
     back.appendChild(el('div', { style: 'font-size:23px;font-weight:800;font-family:var(--font-mono)' }, fact.answer));
-    back.appendChild(el('div', { style: 'margin-top:10px;font-size:13.5px;color:var(--cream-dim);line-height:1.5' }, fact.why));
+    back.appendChild(el('div', { style: 'margin-top:10px;font-size:13.5px;color:var(--text-soft);line-height:1.5' }, fact.why));
     const gradeRow = el('div', { class: 'toolbar', style: 'justify-content:center;margin-top:18px' });
     const missBtn = el('button', { class: 'btn' }, '😵 Missed it');
     const gotBtn = el('button', { class: 'btn btn-primary' }, '✅ Got it');

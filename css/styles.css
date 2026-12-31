@@ -1,20 +1,23 @@
-/* mit Karte, bitte - design system.
-   Concept: a card table. Deep felt-green background, cream playing cards, gold foil
-   accents. Each tier gets its own color identity; each pronoun gets a consistent
+/* mit Karte, bitte - design system, in the a bit of alles look.
+   Cream background, white cards, yellow accents, Pacifico headings, Inter text
+   (the variable names still come from the original card-table theme). Each tier gets its own color identity; each pronoun gets a consistent
    accent color everywhere it appears (memory aid). */
 
 :root {
-  --felt-900: #0a2827;
-  --felt-800: #0f3d3e;
-  --felt-700: #144d4b;
-  --felt-600: #1b615d;
-  --cream: #fbf3e7;
-  --cream-dim: #f0e4d0;
-  --cream-line: #e3d3b8;
-  --ink: #1c2b2a;
-  --ink-soft: #4c6360;
-  --gold: #e8b84b;
-  --gold-bright: #f6cd6e;
+  --text-main: #1d2133;
+  --text-soft: #565b70;
+  --accent-ink: #8a5300;
+  --felt-900: #fbf4e6;
+  --felt-800: #fffaf0;
+  --felt-700: #fdf0d9;
+  --felt-600: #eadfc8;
+  --cream: #fffdf8;
+  --cream-dim: #fdf0d9;
+  --cream-line: #eadfc8;
+  --ink: #1d2133;
+  --ink-soft: #565b70;
+  --gold: #f5b23a;
+  --gold-bright: #f7c35a;
 
   --tier1: #ff6b6b; /* A1 foundations */
   --tier2: #f2a93b; /* A2 past tenses */
@@ -34,18 +37,19 @@
   --type-modal: #6c8eff;
   --type-irregular: #c77dff;
 
-  --correct: #48d17a;
-  --incorrect: #ff5c5c;
+  --correct: #2f8f4e;
+  --incorrect: #c62828;
 
-  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-head: 'Pacifico', 'Brush Script MT', cursive;
   --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-mono: 'Inter', system-ui, sans-serif;
 
   --header-h: 60px;
   --nav-h: 64px;
-  --radius: 16px;
+  --radius: 20px;
   --radius-sm: 10px;
-  --shadow-card: 0 6px 20px rgba(10, 40, 39, 0.35);
+  --shadow-card: 0 6px 20px rgba(29, 33, 51, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -53,10 +57,7 @@ html, body { height: 100%; }
 body {
   margin: 0;
   background: var(--felt-900);
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.04), transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(255,255,255,0.03), transparent 40%);
-  color: var(--cream);
+  color: var(--text-main);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -65,7 +66,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; }
 p { margin: 0 0 0.75em; line-height: 1.55; }
 button, input, select, textarea { font-family: inherit; color: inherit; }
 button { cursor: pointer; }
-a { color: var(--gold-bright); }
+a { color: var(--accent-ink); }
 :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -79,15 +80,15 @@ a { color: var(--gold-bright); }
   position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 0 14px; background: var(--felt-900);
-  border-bottom: 1px solid rgba(232, 184, 75, 0.25); z-index: 100;
+  border-bottom: 1px solid rgba(201, 138, 27, 0.25); z-index: 100;
 }
 .wordmark {
   display: flex; align-items: center; gap: 8px; background: none; border: none;
-  font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--cream);
+  font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--text-main);
   padding: 6px; border-radius: var(--radius-sm); flex-shrink: 0; white-space: nowrap;
 }
-.wordmark:hover { background: rgba(255,255,255,0.06); }
-.wordmark .bump { font-size: 23px; color: var(--gold-bright); display: inline-block; transform: translateY(-1px); }
+.wordmark:hover { background: rgba(29, 33, 51, 0.05); }
+.wordmark .bump { font-size: 23px; color: var(--accent-ink); display: inline-block; transform: translateY(-1px); }
 .wordmark .card-glyph {
   width: 20px; height: 14px; border-radius: 3px; background: var(--gold);
   position: relative; flex-shrink: 0;
@@ -97,19 +98,19 @@ a { color: var(--gold-bright); }
 }
 .breadcrumb {
   flex: 1 1 auto; min-width: 0; text-align: center;
-  font-family: var(--font-mono); font-size: 12px; color: var(--cream-dim);
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-soft);
   letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
 .profile-pill {
-  display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(232,184,75,0.3); border-radius: 999px; padding: 6px 12px;
-  font-size: 13px; font-weight: 600; color: var(--cream); flex-shrink: 0;
+  display: flex; align-items: center; gap: 7px; background: rgba(29, 33, 51, 0.06);
+  border: 1px solid rgba(201, 138, 27, 0.3); border-radius: 999px; padding: 6px 12px;
+  font-size: 13px; font-weight: 600; color: var(--text-main); flex-shrink: 0;
 }
-.profile-pill:hover { background: rgba(255,255,255,0.14); }
+.profile-pill:hover { background: rgba(29, 33, 51, 0.11); }
 .profile-avatar {
   width: 20px; height: 20px; border-radius: 50%; background: var(--gold);
-  color: var(--felt-900); display: flex; align-items: center; justify-content: center;
+  color: var(--ink); display: flex; align-items: center; justify-content: center;
   font-size: 11px; font-weight: 800; font-family: var(--font-display);
 }
 
@@ -125,57 +126,57 @@ a { color: var(--gold-bright); }
    clears the fixed bottom-nav (+ the safe-area home-indicator strip) so the last
    line is never hidden behind the nav, whether the page is long or short. */
 .app-footer {
-  background: var(--felt-800); border-top: 1px solid rgba(232, 184, 75, 0.15);
+  background: var(--felt-800); border-top: 1px solid rgba(201, 138, 27, 0.15);
   padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
 }
 .footer-inner { max-width: 1100px; margin: 0 auto; padding: 28px 16px 0; }
 .footer-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 22px;
-  padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 20px; border-bottom: 1px solid rgba(29, 33, 51, 0.06);
 }
 .footer-heading {
   font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--cream-dim); margin: 0 0 10px;
+  color: var(--text-soft); margin: 0 0 10px;
 }
 .footer-col { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
-.footer-col a { color: var(--cream); text-decoration: none; }
-.footer-col a:hover, .footer-col a:focus-visible { color: var(--gold-bright); text-decoration: underline; }
-.footer-about { color: var(--cream-dim); font-size: 12.5px; line-height: 1.5; margin: 0 0 8px; }
+.footer-col a { color: var(--text-main); text-decoration: none; }
+.footer-col a:hover, .footer-col a:focus-visible { color: var(--accent-ink); text-decoration: underline; }
+.footer-about { color: var(--text-soft); font-size: 12.5px; line-height: 1.5; margin: 0 0 8px; }
 .footer-support {
-  text-align: center; color: var(--cream-dim); font-size: 13px; line-height: 1.6; margin: 6px 0 0;
+  text-align: center; color: var(--text-soft); font-size: 13px; line-height: 1.6; margin: 6px 0 0;
 }
-.footer-support a { color: var(--gold); font-weight: 600; text-decoration: none; }
-.footer-support a:hover, .footer-support a:focus-visible { color: var(--gold-bright); text-decoration: underline; }
+.footer-support a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.footer-support a:hover, .footer-support a:focus-visible { color: var(--accent-ink); text-decoration: underline; }
 .footer-bottombar {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   gap: 4px 14px; padding: 14px 0 0; font-size: 11px; color: var(--ink-soft);
 }
-.footer-bottombar a { color: var(--cream-dim); text-decoration: none; }
-.footer-bottombar a:hover, .footer-bottombar a:focus-visible { color: var(--gold-bright); text-decoration: underline; }
-.footer-bottombar .coffee-link { color: var(--gold); font-weight: 600; }
-.footer-bottombar .coffee-link:hover, .footer-bottombar .coffee-link:focus-visible { color: var(--gold-bright); }
+.footer-bottombar a { color: var(--text-soft); text-decoration: none; }
+.footer-bottombar a:hover, .footer-bottombar a:focus-visible { color: var(--accent-ink); text-decoration: underline; }
+.footer-bottombar .coffee-link { color: var(--accent-ink); font-weight: 600; }
+.footer-bottombar .coffee-link:hover, .footer-bottombar .coffee-link:focus-visible { color: var(--accent-ink); }
 
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
   padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: content-box;
   display: flex; background: var(--felt-900);
-  border-top: 1px solid rgba(232,184,75,0.25); z-index: 100;
+  border-top: 1px solid rgba(201, 138, 27, 0.25); z-index: 100;
 }
 .bottom-nav button {
-  flex: 1; background: none; border: none; color: var(--cream-dim);
+  flex: 1; background: none; border: none; color: var(--text-soft);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; font-size: 11px; font-weight: 600;
 }
-.bottom-nav button.active { color: var(--gold-bright); }
+.bottom-nav button.active { color: var(--accent-ink); }
 .bottom-nav .icon { font-size: 19px; }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
   border: none; border-radius: var(--radius-sm); padding: 12px 18px; font-weight: 700;
-  font-size: 14px; font-family: var(--font-body); background: rgba(255,255,255,0.1);
-  color: var(--cream); border: 1px solid rgba(255,255,255,0.15);
+  font-size: 14px; font-family: var(--font-body); background: rgba(29, 33, 51, 0.08);
+  color: var(--text-main); border: 1px solid rgba(29, 33, 51, 0.12);
 }
-.btn:hover { background: rgba(255,255,255,0.16); }
+.btn:hover { background: rgba(29, 33, 51, 0.13); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 /* .btn defaults assume a dark page background. Any plain (non-primary) .btn placed
    inside a light .card needs inverted contrast, or it renders nearly invisible. */
@@ -183,11 +184,11 @@ a { color: var(--gold-bright); }
   background: rgba(10, 40, 39, 0.06); color: var(--ink); border: 1px solid var(--cream-line);
 }
 .card .btn:not(.btn-primary):hover { background: rgba(10, 40, 39, 0.12); }
-.btn-primary { background: var(--gold); color: var(--felt-900); border: none; }
+.btn-primary { background: var(--gold); color: var(--ink); border: none; }
 .btn-primary:hover { background: var(--gold-bright); }
 .btn-block { width: 100%; }
 .btn-lg { padding: 15px 22px; font-size: 16px; border-radius: var(--radius); }
-.btn-ghost { background: none; border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost { background: none; border: 1px solid rgba(29, 33, 51, 0.16); }
 .btn-danger, .card .btn.btn-danger { background: var(--incorrect); color: #fff; border: none; }
 .btn-danger:hover, .card .btn.btn-danger:hover { background: #ff7a7a; }
 .card-danger { border: 1px solid rgba(255, 92, 92, 0.4); background: #fff5f5; }
@@ -201,16 +202,16 @@ a { color: var(--gold-bright); }
 .card + .card { margin-top: 14px; }
 
 .banner {
-  background: rgba(232, 184, 75, 0.12); border: 1px solid rgba(232, 184, 75, 0.4);
-  border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13.5px; color: var(--cream);
+  background: rgba(201, 138, 27, 0.12); border: 1px solid rgba(201, 138, 27, 0.4);
+  border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13.5px; color: var(--text-main);
 }
-.banner strong { color: var(--gold-bright); }
+.banner strong { color: var(--accent-ink); }
 
 /* ---------------------------------------------------------------- pronoun & type chips */
 .chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
   border-radius: 999px; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
-  color: var(--felt-900);
+  color: var(--ink);
 }
 .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .pron-ich { background: color-mix(in srgb, var(--pron-ich) 25%, white); color: #7a1f1f; }
@@ -251,7 +252,7 @@ a { color: var(--gold-bright); }
   padding: 22px; text-align: center; box-shadow: var(--shadow-card); overflow-y: auto;
 }
 .flip-card-front { background: var(--cream); color: var(--ink); }
-.flip-card-back { background: var(--felt-700); color: var(--cream); transform: rotateY(180deg); border: 2px solid var(--gold); }
+.flip-card-back { background: var(--felt-700); color: var(--text-main); transform: rotateY(180deg); border: 2px solid var(--gold); }
 
 /* ---------------------------------------------------------------- verb card */
 /* Natural height, normal page scroll - no inner scrollbar hiding content in a cropped
@@ -315,7 +316,7 @@ a { color: var(--gold-bright); }
 /* ---------------------------------------------------------------- progress ring */
 .ring-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .ring-wrap svg { transform: rotate(-90deg); }
-.ring-track { fill: none; stroke: rgba(255,255,255,0.15); }
+.ring-track { fill: none; stroke: rgba(29, 33, 51, 0.12); }
 .ring-fill { fill: none; stroke: var(--gold-bright); stroke-linecap: round; transition: stroke-dashoffset 0.8s cubic-bezier(.3,.8,.3,1); }
 .ring-label { position: absolute; font-family: var(--font-display); font-weight: 700; }
 
@@ -328,7 +329,7 @@ button.card { border: none; width: 100%; text-align: left; font-size: inherit; d
   font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
   background: var(--cream-dim); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em;
 }
-.track-card-tag--done { background: var(--gold); color: var(--felt-900); }
+.track-card-tag--done { background: var(--gold); color: var(--ink); }
 .track-card--locked { opacity: 0.6; cursor: default; }
 
 /* A1/A2/B1 side by side instead of stacked - the whole point is that Learn home's entire
@@ -356,7 +357,7 @@ button.card { border: none; width: 100%; text-align: left; font-size: inherit; d
 
 @keyframes pop { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
 .unlock-banner {
-  background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--felt-900);
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--ink);
   border-radius: var(--radius); padding: 14px 18px; font-weight: 800; text-align: center;
   animation: pop 0.5s cubic-bezier(.3,1.6,.5,1);
 }
@@ -381,19 +382,19 @@ button.card { border: none; width: 100%; text-align: left; font-size: inherit; d
 }
 .profile-card:hover { border-color: var(--gold); }
 .profile-card .avatar-lg {
-  width: 52px; height: 52px; border-radius: 50%; background: var(--felt-700); color: var(--cream);
+  width: 52px; height: 52px; border-radius: 50%; background: var(--felt-700); color: var(--text-main);
   display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
   margin: 0 auto 10px; font-family: var(--font-display);
 }
 .profile-card .name { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
 
 /* ---------------------------------------------------------------- misc */
-.status-msg { min-height: 18px; font-size: 12.5px; color: var(--gold-bright); }
+.status-msg { min-height: 18px; font-size: 12.5px; color: var(--accent-ink); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
 .field { margin-bottom: 12px; }
-.field label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cream-dim); margin-bottom: 5px; }
-.field input, .field textarea { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; color: var(--cream); }
-.readout { font-size: 14px; color: var(--cream-dim); margin: 10px 0; }
+.field label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 5px; }
+.field input, .field textarea { width: 100%; background: rgba(29, 33, 51, 0.06); border: 1px solid rgba(29, 33, 51, 0.16); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; color: var(--text-main); }
+.readout { font-size: 14px; color: var(--text-soft); margin: 10px 0; }
 .explain h3 { margin-top: 20px; margin-bottom: 8px; font-size: 17px; color: var(--ink); }
 .explain p { color: var(--ink-soft); }
 .explain .rule-box { background: var(--cream-dim); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; margin: 12px 0; color: var(--ink); }
@@ -423,3 +424,17 @@ button.card { border: none; width: 100%; text-align: left; font-size: inherit; d
 @media (prefers-reduced-motion: reduce) {
   .flip-card-inner, .ring-fill, .activity-day, .unlock-banner { transition: none !important; animation: none !important; }
 }
+
+
+/* ---------- a bit of alles look ---------- */
+.card { border: 2px solid var(--cream-line); }
+h1, h2 { font-family: var(--font-head); font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+h2[style*="uppercase"], .footer-heading { font-family: var(--font-body); font-weight: 700; }
+.brand-home { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand-home img { width: 36px; height: 36px; border-radius: 50%; display: block; }
+.brand-sep { color: var(--cream-line); font-size: 22px; margin: 0 2px; }
+.wordmark { font-family: var(--font-head); font-weight: 400; font-size: 18px; }
+.wordmark .bump { font-size: 21px; }
+.wordmark .card-glyph { display: none; }
+.app-header { border-bottom: 1px solid var(--cream-line); }
+.app-footer { border-top: 1px solid var(--cream-line); }

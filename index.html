@@ -7,20 +7,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>mit Karte, bitte - Learn German A1→B1</title>
 <meta name="description" content="A card-table-themed German grammar course, A1 to B1. Spaced-repetition flashcards, no accounts, works offline.">
-<meta name="theme-color" content="#0a2827">
+<meta name="theme-color" content="#fbf4e6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div class="app-shell">
   <header class="app-header" id="appHeader">
+    <div style="display:flex;align-items:center;gap:6px;min-width:0">
+    <a class="brand-home" href="/" aria-label="a bit of alles home"><img src="/assets/logo.webp" width="36" height="36" alt=""></a>
+    <span class="brand-sep" aria-hidden="true">/</span>
     <button class="wordmark" id="wordmarkBtn" aria-label="Go to Learn home">
       <span class="card-glyph" aria-hidden="true"></span>
       mit <span class="bump">Karte</span>, bitte
     </button>
+    </div>
     <span class="breadcrumb" id="breadcrumb"></span>
     <button class="profile-pill" id="profilePill" aria-label="Switch profile" hidden></button>
   </header>
@@ -49,7 +54,7 @@
         </div>
       </div>
       <div class="footer-bottombar">
-        <span>Built by <a href="https://balajijayakumar.com" target="_blank" rel="noopener noreferrer">Balaji</a></span>
+        <span>Made by <a href="/">a bit of alles</a></span>
       </div>
     </div>
   </footer>

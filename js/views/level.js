@@ -109,8 +109,8 @@ export async function renderLevel(container, { profileId, level, setBreadcrumb }
   // drilling, not below it.
   const lessons = lessonIdsFor(newTensesForLevel(level, tenses));
   if (lessons.length > 0) {
-    container.appendChild(el('h2', { style: 'margin:8px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Grammar rules'));
-    container.appendChild(el('p', { style: 'color:var(--cream-dim);font-size:13px;margin:0 0 12px' }, 'Short reference lessons - read anytime, nothing to complete.'));
+    container.appendChild(el('h2', { style: 'margin:8px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Grammar rules'));
+    container.appendChild(el('p', { style: 'color:var(--text-soft);font-size:13px;margin:0 0 12px' }, 'Short reference lessons - read anytime, nothing to complete.'));
     const grammarGrid = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
     for (const id of lessons) {
       const gcard = el('button', { class: 'card', style: `text-align:left;border-left:5px solid ${tenseColorFor(id)}` }, [
@@ -158,7 +158,7 @@ export async function renderLevel(container, { profileId, level, setBreadcrumb }
   checkpointBtn.addEventListener('click', () => navigate(`/checkpoint/${level}`));
   container.appendChild(checkpointBtn);
 
-  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, `Verbs (${levelVerbs.length})`));
+  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, `Verbs (${levelVerbs.length})`));
   const verbGrid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:10px' });
   for (const verb of levelVerbs) {
     const verbKeys = factKeysFor([verb], availableTenses(verb));
@@ -166,7 +166,7 @@ export async function renderLevel(container, { profileId, level, setBreadcrumb }
     const vcard = el('button', { class: 'card verb-tile', style: 'text-align:left;position:relative;padding:12px 14px' }, [
       el('div', { style: 'font-family:var(--font-mono);font-weight:700;color:var(--ink)' }, displayInfinitive(verb)),
       el('div', { class: 'verb-tile-gloss', style: 'color:var(--ink-soft);font-size:12.5px;margin-top:2px' }, verb.english),
-      verbMastery > 0 ? el('div', { style: 'margin-top:6px;font-size:11px;font-weight:700;color:var(--gold)' }, `${verbMastery}%`) : null,
+      verbMastery > 0 ? el('div', { style: 'margin-top:6px;font-size:11px;font-weight:700;color:var(--accent-ink)' }, `${verbMastery}%`) : null,
     ]);
     vcard.addEventListener('click', () => navigate(`/verb/${verb.infinitive}`));
     verbGrid.appendChild(vcard);

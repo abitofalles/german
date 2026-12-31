@@ -29,8 +29,8 @@ export function renderVocabCheckpoint(container, { profileId, tier, setBreadcrum
 
   if (pool.length === 0) { container.appendChild(el('div', { class: 'card' }, 'No vocabulary to test yet.')); return; }
 
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `${pool.length} questions · flip each card, then grade yourself honestly. Need ${Math.round(PASS_THRESHOLD * 100)}% to pass - retake anytime.`));
-  const progressLine = el('p', { style: 'color:var(--cream-dim);text-align:center;margin-top:4px' });
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `${pool.length} questions · flip each card, then grade yourself honestly. Need ${Math.round(PASS_THRESHOLD * 100)}% to pass - retake anytime.`));
+  const progressLine = el('p', { style: 'color:var(--text-soft);text-align:center;margin-top:4px' });
   container.appendChild(progressLine);
   const stage = el('div', { style: 'margin-top:8px' });
   container.appendChild(stage);

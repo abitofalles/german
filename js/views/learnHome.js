@@ -57,15 +57,15 @@ export async function renderLearnHome(container, { profileId }) {
   container.innerHTML = '';
   const profile = store.listProfiles().find((p) => p.id === profileId);
   container.appendChild(el('h1', {}, 'Learn'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `Hi ${profile ? profile.name : 'there'} — let's learn some German.`));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `Hi ${profile ? profile.name : 'there'} — let's learn some German.`));
 
   const settings = store.getSettings(profileId);
   if (settings.restructureNoticePending) container.appendChild(restructureNotice(profileId));
 
-  container.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Foundations'));
+  container.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Foundations'));
   container.appendChild(foundationsCard(profileId));
 
-  container.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Conjugation'));
+  container.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Conjugation'));
   const trackGrid = el('div', { class: 'level-grid' });
   for (const level of LEVELS) trackGrid.appendChild(levelCard(profileId, level));
   container.appendChild(trackGrid);

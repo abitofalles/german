@@ -48,10 +48,10 @@ export async function renderCheckpoint(container, { profileId, level, setBreadcr
   }
 
   container.appendChild(
-    el('p', { style: 'color:var(--cream-dim)' }, `${pool.length} questions · flip each card, then grade yourself honestly. Need ${Math.round(PASS_THRESHOLD * 100)}% to pass - no rush if not, retake anytime.`)
+    el('p', { style: 'color:var(--text-soft)' }, `${pool.length} questions · flip each card, then grade yourself honestly. Need ${Math.round(PASS_THRESHOLD * 100)}% to pass - no rush if not, retake anytime.`)
   );
 
-  const progressLine = el('p', { style: 'color:var(--cream-dim);text-align:center;margin-top:4px' });
+  const progressLine = el('p', { style: 'color:var(--text-soft);text-align:center;margin-top:4px' });
   container.appendChild(progressLine);
   const stage = el('div', { style: 'margin-top:8px' });
   container.appendChild(stage);
@@ -87,7 +87,7 @@ export async function renderCheckpoint(container, { profileId, level, setBreadcr
     // Without this, a Perfekt answer like "sind gefahren" reads as an unexplained past
     // tense showing up in what looks like a present-tense quiz.
     const back = el('div', { class: 'flip-card-face flip-card-back' });
-    back.appendChild(el('div', { style: 'font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--cream-dim)' }, TENSE_LABELS[tense]));
+    back.appendChild(el('div', { style: 'font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-soft)' }, TENSE_LABELS[tense]));
     back.appendChild(
       el('div', { style: 'font-size:26px;font-weight:800;font-family:var(--font-mono);margin-top:4px' }, [
         el('span', {}, `${pronounLabel(tense, pronoun)} `),

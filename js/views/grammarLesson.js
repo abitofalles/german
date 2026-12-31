@@ -18,7 +18,7 @@ export function renderGrammarLesson(container, { lessonId, setBreadcrumb }) {
   setBreadcrumb(`Grammar · ${lesson.title}`);
 
   container.appendChild(el('h1', {}, lesson.title));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `${lesson.tier} · reference only - nothing here is graded.`));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `${lesson.tier} · reference only - nothing here is graded.`));
 
   const card = el('div', { class: 'card explain' });
   card.appendChild(el('p', { style: 'margin-top:0' }, lesson.intro));

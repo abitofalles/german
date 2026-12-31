@@ -49,7 +49,7 @@ function factFromKey(key) {
 function buildReveal(verb, tense, pronoun, answer) {
   const wrap = el('div');
   const color = PRONOUN_COLORS[pronoun.toLowerCase()] || 'inherit';
-  wrap.appendChild(el('div', { style: 'font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--cream-dim)' }, TENSE_LABELS[tense]));
+  wrap.appendChild(el('div', { style: 'font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-soft)' }, TENSE_LABELS[tense]));
   wrap.appendChild(
     el('div', { style: 'font-size:26px;font-weight:800;font-family:var(--font-mono);margin-top:4px' }, [
       el('span', { style: `color:${color}` }, `${pronounLabel(tense, pronoun)} `),
@@ -62,7 +62,7 @@ function buildReveal(verb, tense, pronoun, answer) {
   const matchedExample = tense === 'praesens' ? verb.examplesByPronoun.praesens?.[pronoun] : null;
   if (matchedExample) {
     wrap.appendChild(
-      el('div', { style: 'margin-top:10px;font-size:14px;color:var(--cream-dim)' }, [matchedExample.de, ' ', speakerButton(matchedExample.de)])
+      el('div', { style: 'margin-top:10px;font-size:14px;color:var(--text-soft)' }, [matchedExample.de, ' ', speakerButton(matchedExample.de)])
     );
     wrap.appendChild(el('div', { style: 'margin-top:2px;font-size:12.5px;color:var(--ink-soft)' }, matchedExample.en));
   }
@@ -82,7 +82,7 @@ export async function renderPractice(container, { profileId }) {
   if (_deck === 'grammar') { renderGrammarPractice(container, { profileId }); return; }
   if (_deck === 'vocab') { renderVocabPractice(container, { profileId }); return; }
   container.appendChild(el('h1', {}, 'Practice'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, 'Flip each card, grade yourself honestly - that’s what makes the schedule work.'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, 'Flip each card, grade yourself honestly - that’s what makes the schedule work.'));
 
   const modeRow = el('div', { class: 'toolbar', style: 'margin-bottom:16px' });
   let speakingMode = false;
@@ -102,7 +102,7 @@ export async function renderPractice(container, { profileId }) {
 
   const stage = el('div');
   container.appendChild(stage);
-  const progressLine = el('p', { style: 'color:var(--cream-dim);text-align:center;margin-top:12px' });
+  const progressLine = el('p', { style: 'color:var(--text-soft);text-align:center;margin-top:12px' });
   container.appendChild(progressLine);
 
   let cardNumber = 0;

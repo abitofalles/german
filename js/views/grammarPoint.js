@@ -60,7 +60,7 @@ export function renderGrammarPoint(container, { pointId, setBreadcrumb }) {
   setBreadcrumb(`Grammar · ${point.title}`);
 
   container.appendChild(el('h1', {}, point.title));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `${point.tier} · reference - nothing here is graded.`));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `${point.tier} · reference - nothing here is graded.`));
 
   const card = el('div', { class: 'card explain' });
   card.appendChild(el('p', { style: 'margin-top:0' }, point.explanation));

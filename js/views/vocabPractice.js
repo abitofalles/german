@@ -59,7 +59,7 @@ export function renderVocabPractice(container, { profileId }) {
   const keys = vocabPracticeKeys(profileId);
 
   container.appendChild(el('h1', {}, 'Practice · Vocabulary'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, 'Flip each card, grade yourself honestly - recognition, production, gender and plural, mixed.'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, 'Flip each card, grade yourself honestly - recognition, production, gender and plural, mixed.'));
 
   if (keys.length === 0) {
     container.appendChild(el('div', { class: 'card' }, 'Nothing to practice yet - browse a Vocabulary tier and add some words first.'));
@@ -68,7 +68,7 @@ export function renderVocabPractice(container, { profileId }) {
 
   const stage = el('div');
   container.appendChild(stage);
-  const progressLine = el('p', { style: 'color:var(--cream-dim);text-align:center;margin-top:12px' });
+  const progressLine = el('p', { style: 'color:var(--text-soft);text-align:center;margin-top:12px' });
   container.appendChild(progressLine);
 
   let cardNumber = 0;

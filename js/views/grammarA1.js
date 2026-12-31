@@ -54,8 +54,8 @@ export function renderGrammarA1Home(container, { profileId, setBreadcrumb }) {
   container.appendChild(checkpointBtn);
 
   // Reference lessons (read-only, taught once)
-  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Reference lessons'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim);font-size:13px;margin:0 0 12px' }, 'Short reference pages - read anytime, nothing to complete.'));
+  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Reference lessons'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft);font-size:13px;margin:0 0 12px' }, 'Short reference pages - read anytime, nothing to complete.'));
   const lessonGrid = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
   for (const lesson of lessons) {
     const lc = el('button', { class: 'card', style: 'text-align:left' }, [
@@ -68,7 +68,7 @@ export function renderGrammarA1Home(container, { profileId, setBreadcrumb }) {
   container.appendChild(lessonGrid);
 
   // Grammar points
-  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, `Grammar points (${points.length})`));
+  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, `Grammar points (${points.length})`));
   const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:10px' });
   for (const point of points) {
     // margin-top:0 cancels the global `.card + .card` stacked-list spacing, which in a grid

@@ -50,7 +50,7 @@ export async function renderFoundationsHome(container, { profileId, setBreadcrum
 
   container.appendChild(el('h1', {}, '🔤 Foundations'));
   container.appendChild(
-    el('p', { style: 'color:var(--cream-dim)' }, 'A from-zero pronunciation primer - the alphabet, umlauts, and the sound rules that trip up beginners. Reference only: read anytime, nothing here is graded or drilled.')
+    el('p', { style: 'color:var(--text-soft)' }, 'A from-zero pronunciation primer - the alphabet, umlauts, and the sound rules that trip up beginners. Reference only: read anytime, nothing here is graded or drilled.')
   );
 
   const studied = !!store.getSettings(profileId).foundationsStudied;
@@ -69,7 +69,7 @@ export async function renderFoundationsHome(container, { profileId, setBreadcrum
   studiedCard.appendChild(toggleBtn);
   container.appendChild(studiedCard);
 
-  container.appendChild(el('h2', { style: 'margin:24px 0 12px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Sections'));
+  container.appendChild(el('h2', { style: 'margin:24px 0 12px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Sections'));
   const grid = el('div', { style: 'display:flex;flex-direction:column;gap:12px' });
   for (const group of GROUPS) grid.appendChild(groupCard(profileId, group));
   container.appendChild(grid);

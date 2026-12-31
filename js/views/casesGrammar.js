@@ -51,7 +51,7 @@ export const CASES_TIERS = [
  *  matching the Conjugation and Vocabulary tracks (shared tierCard). */
 export function casesSection(profileId) {
   const wrap = el('div');
-  wrap.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Cases & Grammar'));
+  wrap.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Cases & Grammar'));
   const grid = el('div', { class: 'level-grid' });
   for (const tier of CASES_TIERS) {
     const T = tier.level; // 'A1' | 'A2' | 'B1'

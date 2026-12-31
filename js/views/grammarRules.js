@@ -233,7 +233,7 @@ export async function renderGrammarRules(container, { tense, setBreadcrumb }) {
   setBreadcrumb(`Grammar · ${lesson.title}`);
 
   container.appendChild(el('h1', {}, lesson.title));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `${lesson.level} · reference only - nothing here is graded.`));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `${lesson.level} · reference only - nothing here is graded.`));
 
   const card = el('div', { class: 'card explain' });
   container.appendChild(card);

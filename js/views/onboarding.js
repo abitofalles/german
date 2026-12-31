@@ -13,7 +13,7 @@ export async function renderOnboarding(container, { profileId, onDone }) {
 
   container.innerHTML = '';
   container.appendChild(el('h1', {}, 'Module 0 · Before we start'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, 'Two things to know before Tier 1: who’s "talking" (the pronouns), and what "conjugation" even means.'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, 'Two things to know before Tier 1: who’s "talking" (the pronouns), and what "conjugation" even means.'));
 
   const card = el('div', { class: 'card explain' });
   container.appendChild(card);
@@ -74,7 +74,7 @@ export async function renderOnboarding(container, { profileId, onDone }) {
 function renderNameStep(container, profileId, onContinue) {
   container.innerHTML = '';
   container.appendChild(el('h1', {}, 'Welcome.'));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, 'One quick thing before we start.'));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, 'One quick thing before we start.'));
 
   const card = el('div', { class: 'card' });
   card.appendChild(el('h3', {}, 'What should we call you?'));

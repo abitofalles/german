@@ -15,7 +15,7 @@ export async function renderFoundationsGroup(container, { group, setBreadcrumb }
   setBreadcrumb(`Foundations · ${groupDef.label}`);
 
   container.appendChild(el('h1', {}, `${groupDef.emoji} ${groupDef.label}`));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, groupDef.blurb));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, groupDef.blurb));
 
   function buildGrid(entries) {
     const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill, minmax(90px, 1fr));gap:10px' });
@@ -37,7 +37,7 @@ export async function renderFoundationsGroup(container, { group, setBreadcrumb }
     for (const sub of groupDef.subGroups) {
       const entries = indexed.filter(({ item }) => item.type === sub.type);
       if (entries.length === 0) continue;
-      container.appendChild(el('h2', { style: 'margin:20px 0 10px;font-size:14px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, sub.label));
+      container.appendChild(el('h2', { style: 'margin:20px 0 10px;font-size:14px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, sub.label));
       container.appendChild(buildGrid(entries));
     }
   } else {

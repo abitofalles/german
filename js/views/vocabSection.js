@@ -40,7 +40,7 @@ export function wordCardBody(v) {
  *  Conjugation and Cases & Grammar tracks (shared tierCard). */
 export function vocabSection(profileId) {
   const wrap = el('div');
-  wrap.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Vocabulary'));
+  wrap.appendChild(el('h2', { style: 'margin:16px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Vocabulary'));
   const grid = el('div', { class: 'level-grid' });
   for (const tier of VOCAB_TIERS) {
     grid.appendChild(tierCard({
@@ -61,7 +61,7 @@ export function renderVocabTierHome(container, { profileId, tier, setBreadcrumb 
   container.innerHTML = '';
   container.appendChild(backLink('Learn', () => navigate('')));
   container.appendChild(el('h1', {}, `${tier} · Vocabulary`));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, TIER_INTRO[tier]));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, TIER_INTRO[tier]));
 
   const words = wordsForTier(tier);
   const keys = drillFactsForTier(tier).map((f) => f.key);
@@ -91,7 +91,7 @@ export function renderVocabTierHome(container, { profileId, tier, setBreadcrumb 
   cb.addEventListener('click', () => navigate(`${tierPath}/checkpoint`));
   container.appendChild(cb);
 
-  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cream-dim)' }, 'Themes'));
+  container.appendChild(el('h2', { style: 'margin:24px 0 10px;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-soft)' }, 'Themes'));
   const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:10px' });
   for (const theme of themesForTier(tier)) {
     const n = wordsForTheme(tier, theme).length;
@@ -118,7 +118,7 @@ export function renderVocabTheme(container, { profileId, tier, slug, setBreadcru
   }
   setBreadcrumb(`Vocabulary · ${tier} · ${theme}`);
   container.appendChild(el('h1', {}, theme));
-  container.appendChild(el('p', { style: 'color:var(--cream-dim)' }, `${tier} · tap 🔊 to listen, or add a word to Vocabulary Practice.`));
+  container.appendChild(el('p', { style: 'color:var(--text-soft)' }, `${tier} · tap 🔊 to listen, or add a word to Vocabulary Practice.`));
 
   const list = el('div', { style: 'display:flex;flex-direction:column;gap:12px' });
   for (const v of wordsForTheme(tier, theme)) {
