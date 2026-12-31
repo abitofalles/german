@@ -49,7 +49,7 @@
   --nav-h: 64px;
   --radius: 20px;
   --radius-sm: 10px;
-  --shadow-card: 0 6px 20px rgba(29, 33, 51, 0.10);
+  --shadow-card: none;
 }
 
 * { box-sizing: border-box; }
@@ -427,7 +427,10 @@ button.card { border: none; width: 100%; text-align: left; font-size: inherit; d
 
 
 /* ---------- a bit of alles look ---------- */
-.card { border: 2px solid var(--cream-line); }
+.card, button.card, .flip-card-front, .profile-card { border: 2px solid var(--cream-line); box-shadow: none; }
+button.card { transition: border-color .15s ease, transform .15s ease; }
+button.card:hover, .profile-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.card-danger { border-color: rgba(198, 40, 40, 0.35); }
 h1, h2 { font-family: var(--font-head); font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 h2[style*="uppercase"], .footer-heading { font-family: var(--font-body); font-weight: 700; }
 .brand-home { display: inline-flex; align-items: center; flex-shrink: 0; }
