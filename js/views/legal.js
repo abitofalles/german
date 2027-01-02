@@ -130,12 +130,12 @@ export async function renderDatenschutz(container) {
   );
   englishNote(card, 'The site is hosted on GitHub Pages. To deliver it, GitHub processes technical data such as your IP address, which may be transferred to the USA.');
 
-  section(card, '6. Reichweitenmessung (GoatCounter)');
-  paras(
-    card,
-    'Wir nutzen GoatCounter, ein datenschutzfreundliches Statistik-Tool ohne Cookies. Erfasst werden nur anonyme Angaben wie aufgerufene Seite, Referrer, Browser-Typ, Bildschirmgröße und Land. Ihre IP-Adresse wird nicht gespeichert, und es wird kein Profil über Sie erstellt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer anonymen Auswertung der Nutzung). Da keine Informationen auf Ihrem Endgerät gespeichert oder ausgelesen werden, ist keine Einwilligung nach § 25 TDDDG erforderlich.'
-  );
-  englishNote(card, 'We use GoatCounter for anonymous, cookieless visitor counts. No IP addresses are stored and no profiles are built.');
+  section(card, '6. Reichweitenmessung (GoatCounter und Umami)');
+  paras(card, [
+    'Wir nutzen GoatCounter, ein datenschutzfreundliches Statistik-Tool ohne Cookies. Erfasst werden nur anonyme Angaben wie aufgerufene Seite, Referrer, Browser-Typ, Bildschirmgröße und Land. Ihre IP-Adresse wird nicht gespeichert, und es wird kein Profil über Sie erstellt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer anonymen Auswertung der Nutzung). Da keine Informationen auf Ihrem Endgerät gespeichert oder ausgelesen werden, ist keine Einwilligung nach § 25 TDDDG erforderlich.',
+    'Zusätzlich nutzen wir Umami, ebenfalls ohne Cookies und ohne Speicherung auf Ihrem Endgerät. Erfasst werden aufgerufene Bereiche der App, Referrer, Browser, Betriebssystem, Gerätetyp, Sprache und ungefähres Land/Region. Ihr Lernfortschritt und Ihre Antworten werden nicht erfasst. Ihre IP-Adresse wird nur kurzzeitig zur Übermittlung, Standortermittlung und Bildung einer anonymen, täglich wechselnden Besuchskennung verarbeitet und nicht in den Statistiken gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Anbieter: Umami Software, Inc., 28 Geary St, Suite 650 #243, San Francisco, CA, USA. Die Statistikdaten werden in der EU gespeichert; einzelne technische Verarbeitungen können in den USA erfolgen, abgesichert durch einen Auftragsverarbeitungsvertrag mit EU-Standardvertragsklauseln.'
+  ]);
+  englishNote(card, 'We use GoatCounter and Umami for anonymous, cookieless visitor statistics. Nothing is stored on your device, your learning progress and answers are not recorded, and no IP addresses are stored in the statistics. Umami is run by Umami Software, Inc. (USA); its statistics data is stored in the EU, with some technical processing possibly in the USA under the EU Standard Contractual Clauses.');
 
   section(card, '7. Ausgehende Links');
   paras(
@@ -162,7 +162,7 @@ export async function renderDatenschutz(container) {
     'Since all data stays only on your device and is never sent to us, you already have full and sole control over it. Your right to access (Art. 15 GDPR) and erasure (Art. 17 GDPR) is already fully satisfied: you can view, export, or delete your data yourself at any time (see section 3). Because we never receive any data, there is nothing on our end to disclose or delete. Questions? Reach us at the email address above.'
   );
 
-  card.appendChild(el('p', { style: 'margin-top:20px;font-size:11px;color:var(--ink-soft)' }, 'Stand / Last updated: August 2026'));
+  card.appendChild(el('p', { style: 'margin-top:20px;font-size:11px;color:var(--ink-soft)' }, 'Stand / Last updated: Januar 2027'));
 }
 
 // ---------------------------------------------------------------- Contact

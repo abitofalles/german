@@ -31,8 +31,29 @@ function parseHash() {
   return { path: path || '/', params };
 }
 
+// Anonymous page views for Umami (cookieless). The app uses #hash screens, which Umami
+// would not count on its own, so each screen is sent as /german/#/path (no query string).
+let pendingView = null;
+function trackView(path) {
+  const url = `${location.pathname}#${path}`;
+  const send = (u) => {
+    try {
+      window.umami.track((props) => ({ ...props, url: u }));
+    } catch {
+      /* statistics blocked: ignore */
+    }
+  };
+  if (window.umami) send(url);
+  else pendingView = url;
+  window.__umamiReady = () => {
+    if (pendingView) send(pendingView);
+    pendingView = null;
+  };
+}
+
 async function dispatch() {
   const { path, params } = parseHash();
+  trackView(path);
   for (const r of routes) {
     const m = path.match(r.regex);
     if (m) {
